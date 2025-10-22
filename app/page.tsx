@@ -82,7 +82,7 @@ export default function InvoiceGenerator() {
   };
 
   const downloadPDF = async () => {
-    const { jsPDF } = await import('jspdf');
+    const jsPDF = (await import('jspdf')).default;
     const input = document.getElementById('pdf-template');
 
     if (!input) {

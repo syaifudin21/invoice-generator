@@ -85,7 +85,7 @@ export default function InvoiceGenerator({ params }: { params: Promise<{ key_mer
   };
 
   const downloadPDF = async () => {
-    const { jsPDF } = await import('jspdf');
+    const jsPDF = (await import('jspdf')).default;
     const input = document.getElementById('pdf-template');
 
     if (!input) {
