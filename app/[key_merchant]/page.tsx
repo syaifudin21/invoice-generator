@@ -15,28 +15,7 @@ import merchantData from '../../data/merchant.json';
 
 export default function InvoiceGenerator({ params }: { params: Promise<{ key_merchant: string }> }) {
   const { key_merchant } = use(params);
-  const initialInvoiceData = merchantData[key_merchant as keyof typeof merchantData] || {
-    invoiceNumber: 'INV-001',
-    date: new Date().toISOString().split('T')[0],
-    dueDate: '',
-    companyName: 'PT. Nama Perusahaan',
-    companyAddress: 'Jl. Contoh No. 123, Jakarta',
-    companyPhone: '+62 21 1234 5678',
-    companyEmail: 'info@perusahaan.com',
-    companyLogo: '',
-    clientName: 'Nama Pelanggan',
-    clientAddress: 'Alamat Pelanggan',
-    clientPhone: '+62 812 3456 7890',
-    clientEmail: 'pelanggan@email.com',
-    items: [
-      { description: '', quantity: 1, price: 0 }
-    ],
-    notes: 'Terima kasih atas kepercayaan Anda.',
-    taxRate: 0,
-    discount: 0,
-    tax: 11,
-    validUntil: new Date(new Date().setFullYear(new Date().getFullYear() + 1)).toISOString().split('T')[0],
-  };
+  const initialInvoiceData = merchantData[key_merchant as keyof typeof merchantData] || merchantData['default'];
 
   const [invoiceData, setInvoiceData] = useState<InvoiceData>(initialInvoiceData);
 
@@ -116,7 +95,8 @@ export default function InvoiceGenerator({ params }: { params: Promise<{ key_mer
       heightLeft -= pageHeight;
     }
 
-    pdf.save(`penawaran-${invoiceData.invoiceNumber}.pdf`);
+    const itemDescriptions = invoiceData.items.map(item => item.description).join(' & ');
+    pdf.save(`Surat Penawaran ${invoiceData.companyName} (${itemDescriptions}).pdf`);
   };
 
   return (
