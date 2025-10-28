@@ -1,12 +1,12 @@
 {
   "janur-keramas-mandapa": {
-    "invoiceNumber": "JANUR-MANDAPA-001",
+    "invoiceNumber": "",
     "date": "2025-10-22",
     "dueDate": "",
     "companyName": "CV. JANUR KERAMAS",
     "companyAddress": "Jl. Palak Lagi Br. Biya, Keramas-Gianyar, Bali.",
     "companyPhone": "081999649721",
-    "companyEmail": "",
+    "companyEmail": "janurkeramas@gmail.com",
     "companyLogo": "https://invoice-generator-ten-wine.vercel.app/logo/janur-keramas.png",
     "clientName": "Mandapa, a Ritz-Carlton Reserve",
     "clientAddress": "Jl. Raya Kedewatan, Banjar Kedewatan\nKec. Ubud, Kab. Gianyar, Bali 80571",

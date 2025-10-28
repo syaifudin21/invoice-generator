@@ -63,6 +63,12 @@ export default function InvoiceGenerator({ params }: { params: Promise<{ key_mer
     }).format(amount);
   };
 
+  const formatDate = (dateString: string) => {
+    if (!dateString) return '';
+    const [year, month, day] = dateString.split('-');
+    return `${day}-${month}-${year}`;
+  };
+
   const downloadPDF = async () => {
     const jsPDF = (await import('jspdf')).default;
     const input = document.getElementById('pdf-template');
@@ -154,7 +160,7 @@ export default function InvoiceGenerator({ params }: { params: Promise<{ key_mer
         <div id="pdf-template" style={{ position: 'absolute', left: '-9999px', width: '210mm', padding: '10mm' }}>
           <div style={{ textAlign: 'center', marginBottom: '20px' }}>
             {invoiceData.companyLogo && (
-              <img src={invoiceData.companyLogo} alt="Company Logo" style={{ width: '100px', height: 'auto', margin: '0 auto' }} />
+              <img src={invoiceData.companyLogo} alt="Company Logo" style={{ width: '150px', height: 'auto', margin: '0 auto' }} />
             )}
             <h1 style={{ fontSize: '24px', fontWeight: 'bold' }}>{invoiceData.companyName}</h1>
             <p>{invoiceData.companyAddress}</p>
@@ -162,17 +168,17 @@ export default function InvoiceGenerator({ params }: { params: Promise<{ key_mer
           </div>
 
           <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '20px' }}>
-            <div>
+            <div style={{ width: '50%' }}>
               <p style={{ fontWeight: 'bold' }}>Kepada:</p>
               <p>{invoiceData.clientName}</p>
               <p>{invoiceData.clientAddress}</p>
               <p>{invoiceData.clientPhone}</p>
               <p>{invoiceData.clientEmail}</p>
             </div>
-            <div style={{ textAlign: 'right' }}>
-              <p><span style={{ fontWeight: 'bold' }}>No. Penawaran:</span> {invoiceData.invoiceNumber}</p>
-              <p><span style={{ fontWeight: 'bold' }}>Tanggal Terbit:</span> {invoiceData.date}</p>
-              <p><span style={{ fontWeight: 'bold' }}>Berlaku Sampai:</span> {invoiceData.validUntil}</p>
+            <div style={{ textAlign: 'right', width: '50%' }}>
+              {invoiceData.invoiceNumber && <p><span style={{ fontWeight: 'bold' }}>No. Penawaran:</span> {invoiceData.invoiceNumber}</p>}
+              <p><span style={{ fontWeight: 'bold' }}>Tanggal Terbit:</span> {formatDate(invoiceData.date)}</p>
+              <p><span style={{ fontWeight: 'bold' }}>Berlaku Sampai:</span> {formatDate(invoiceData.validUntil)}</p>
             </div>
           </div>
 
@@ -199,9 +205,7 @@ export default function InvoiceGenerator({ params }: { params: Promise<{ key_mer
             </tbody>
           </table>
 
-          <div style={{ textAlign: 'right', marginTop: '20px' }}>
-            <p style={{ fontSize: '16px', fontWeight: 'bold' }}>TOTAL: {formatCurrency(calculateTotal())}</p>
-          </div>
+
 
           {invoiceData.notes && (
             <div style={{ marginTop: '30px' }}>
